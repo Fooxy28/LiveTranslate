@@ -1,0 +1,20 @@
+# Build outputs
+bin/
+obj/
+dist/
+*.lnk
+
+# IDE and editor files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Temp and log files
+*.tmp
+*.log
+*.bak
+Thumbs.db
+Desktop.ini
