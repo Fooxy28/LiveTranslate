@@ -1,0 +1,73 @@
+<Window x:Class="LiveTranslate.App.Windows.WatchOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Auto-Watch Overlay"
+        Width="460"
+        Height="240"
+        MinWidth="260"
+        MinHeight="110"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="CanResizeWithGrip">
+
+    <Border x:Name="OuterBorder"
+            Background="#E6141417"
+            BorderBrush="#2E2E34"
+            BorderThickness="1"
+            CornerRadius="8">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="1"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="9,5,8,5" MouseLeftButtonDown="Header_MouseLeftButtonDown" Background="Transparent">
+                <StackPanel x:Name="EditControls" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+                    <Button Content="A-" Style="{StaticResource GhostButtonStyle}" Padding="6,2" FontSize="11" ToolTip="Perkecil huruf" Click="FontDown_Click"/>
+                    <Button Content="A+" Style="{StaticResource GhostButtonStyle}" Padding="6,2" FontSize="11" ToolTip="Perbesar huruf" Click="FontUp_Click"/>
+                    <Button x:Name="CopyButton" Content="Salin" Style="{StaticResource GhostButtonStyle}" Padding="7,2" FontSize="11" Margin="2,0,4,0" Click="CopyButton_Click"/>
+                    <Button Content="Kunci" Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="9,2" FontSize="11" Click="LockButton_Click"/>
+                    <Button Content="Stop" Style="{StaticResource GhostButtonStyle}"
+                            Foreground="{StaticResource DangerBrush}" Padding="7,2" FontSize="11" Margin="3,0,0,0"
+                            Click="StopButton_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="LangSwapButton"
+                            Content="EN → ID"
+                            Style="{StaticResource GhostButtonStyle}"
+                            Padding="5,1"
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            ToolTip="Klik untuk tukar bahasa &amp; terjemahkan ulang"
+                            Visibility="Collapsed"
+                            Click="LangSwapButton_Click"/>
+                    <TextBlock x:Name="WatchHeaderText"
+                               Text="EN → ID   (Alt+E edit)"
+                               Foreground="#71717A"
+                               FontFamily="Segoe UI"
+                               FontSize="11"
+                               VerticalAlignment="Center"
+                               Margin="2,0,0,0"/>
+                </StackPanel>
+            </DockPanel>
+
+            <Border Grid.Row="1" Background="#242429"/>
+
+            <ScrollViewer x:Name="WatchScrollViewer" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="12,10,8,10" Padding="0,0,6,0">
+                <TextBlock x:Name="TranslatedContentText"
+                           Text="Memantau area terpilih..."
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontFamily="Segoe UI"
+                           FontSize="14.5"
+                           LineHeight="21.75"
+                           TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>
